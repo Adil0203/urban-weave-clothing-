@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UrbanWeave — Men's Collection</title>
+  <meta name="description" content="UrbanWeave - Modern men's clothing. Clean, minimalist, grey & white theme." />
+
+  <!-- Simple reset + Google font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f5f5f6;
+      --surface: #ffffff;
+      --muted: #9aa0a6;
+      --accent: #1f2937; /* dark grey */
+      --glass: rgba(31,37,55,0.06);
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(31,37,55,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    /* Container */
+    .container{max-width:1200px; margin:0 auto; padding:28px;}
+
+    /* Header */
+    header{
+      background:var(--surface);
+      border-radius:16px;
+      padding:14px 20px;
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      position:sticky;
+      top:16px;
+      z-index:50;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:52px; height:52px; border-radius:10px;
+      background:linear-gradient(180deg,#e6e7e9,#ffffff);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:18px; color:var(--accent);
+      box-shadow:0 3px 10px rgba(31,37,55,0.05);
+    }
+    .brand h1{margin:0; font-size:18px}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+
+    nav {display:flex; gap:10px; align-items:center;}
+    .nav-btn{background:transparent; padding:8px 12px; border-radius:10px; border:1px solid transparent; cursor:pointer; font-weight:600;}
+    .nav-btn:hover{background:var(--glass)}
+    .cta{background:var(--accent); color:white; padding:9px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:600}
+    .cart-badge{display:inline-block; min-width:24px; padding:4px 8px; border-radius:999px; background:#e6e7e9; font-weight:600; text-align:center;}
+
+    /* Hero */
+    .hero{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:24px;
+      align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg,var(--surface),#fbfbfb);
+      padding:36px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+    }
+    .hero h2{font-size:32px; margin:0 0 10px; letter-spacing: -0.02em}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .hero .controls{display:flex; gap:12px; margin-top:14px}
+    .btn-outline{padding:10px 14px; border-radius:12px; border:1px solid #d8d8d9; background:white; cursor:pointer}
+    .btn-primary{padding:10px 14px; border-radius:12px; border:none; background:var(--accent); color:white; cursor:pointer}
+
+    .hero-media{
+      border-radius:16px; overflow:hidden; box-shadow:var(--shadow);
+      background:linear-gradient(180deg,#f8f8f9,#ffffff);
+    }
+    .hero-media img{height:100%; object-fit:cover; display:block}
+
+    /* Grid */
+    .section-title{display:flex; align-items:end; justify-content:space-between; gap:12px; margin:28px 0 12px}
+    .section-title h3{margin:0;font-size:18px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:var(--surface);
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+    }
+    .card .imgwrap{height:220px; background:#f2f2f3; display:flex; align-items:center; justify-content:center}
+    .card .info{padding:14px; display:flex; flex-direction:column; gap:8px; flex:1}
+    .card h4{margin:0; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:13px}
+    .card .price-row{display:flex; justify-content:space-between; align-items:center; margin-top:auto}
+    .price{font-weight:700}
+    .add-btn{padding:8px 12px; border-radius:10px; border:1px solid #e2e2e2; background:transparent; cursor:pointer}
+
+    /* Cart floating panel */
+    .cart-panel{
+      position:fixed; right:18px; bottom:18px; width:360px; max-width:calc(100% - 40px);
+      background:var(--surface); border-radius:14px; box-shadow:0 10px 30px rgba(31,37,55,0.15);
+      z-index:80; overflow:hidden;
+    }
+    .cart-head{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #f0f0f0}
+    .cart-body{max-height:360px; overflow:auto; padding:12px 16px; display:flex; flex-direction:column; gap:12px}
+    .cart-row{display:flex; gap:10px; align-items:center; justify-content:space-between}
+    .cart-actions{padding:12px 16px; border-top:1px solid #f0f0f0; display:flex; gap:10px; align-items:center}
+    .small-btn{padding:6px 10px; border-radius:8px; border:1px solid #e7e7e7; background:white; cursor:pointer}
+
+    /* About & contact */
+    .about-card{background:var(--surface); border-radius:14px; padding:18px; box-shadow:var(--shadow)}
+    .contact-form{display:grid; gap:10px; margin-top:10px}
+    .input, .textarea{padding:10px;border-radius:10px;border:1px solid #e8e8e9;background:white}
+
+    /* Footer */
+    footer{margin-top:40px; text-align:center;color:var(--muted); font-size:13px; padding:28px 0}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      header{flex-direction:column; gap:12px; align-items:flex-start}
+      .grid{grid-template-columns:1fr}
+      .hero h2{font-size:24px}
+      .cart-panel{right:12px; left:12px; bottom:12px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">UW</div>
+        <div>
+          <h1>UrbanWeave</h1>
+          <p>Men's Collection — Minimal. Modern. Clean.</p>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn" onclick="scrollToSection('products')">Shop</button>
+        <button class="nav-btn" onclick="scrollToSection('about')">About</button>
+        <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+        <button id="openCartBtn" class="cta" onclick="toggleCart()">Cart <span id="cartCount" class="cart-badge">0</span></button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home" style="margin-top:20px;">
+      <div class="hero-card">
+        <h2>UrbanWeave — Modern Men's Wear</h2>
+        <p>Clean silhouettes, neutral tones, and elevated basics. Shop our curated men's collection — minimal pieces for everyday style.</p>
+
+        <div class="controls">
+          <button class="btn-primary" onclick="scrollToSection('products')">Shop Now</button>
+          <button class="btn-outline" onclick="scrollToSection('about')">Learn More</button>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px;">
+          Free nationwide shipping • Easy returns • Secure checkout
+        </div>
+      </div>
+
+      <div class="hero-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a2f1c0e6a3b4f48e1f9f7b7e6d6edb4" alt="Men fashion banner">
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" style="margin-top:34px;">
+      <div class="section-title">
+        <h3>Featured — Men's</h3>
+        <div style="color:var(--muted); font-size:13px">Neutral palette • Modern fits</div>
+      </div>
+
+      <div class="grid" id="productGrid">
+        <!-- Product cards are injected by JS -->
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="margin-top:36px;">
+      <div class="section-title">
+        <h3>About UrbanWeave</h3>
+      </div>
+
+      <div class="about-card">
+        <p style="margin:0;color:var(--muted)">
+          UrbanWeave offers a thoughtful selection of men's clothing focused on minimal design, quality fabrics, and wearability. Each piece is chosen to integrate seamlessly with a modern wardrobe — monochrome friendly and seasonless.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="margin-top:28px;">
+      <div class="section-title">
+        <h3>Contact</h3>
+        <div style="color:var(--muted); font-size:13px">Questions? Reach out — we reply within 1 business day.</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 340px; gap:18px; margin-top:12px;">
+        <div>
+          <div class="about-card">
+            <h4 style="margin-top:0">Store Info</h4>
+            <p style="margin:0;color:var(--muted)">Email: hello@urbanweave.com<br>Phone: +91 98XXXXXXX</p>
+            <p style="margin-top:12px;color:var(--muted)">Address: Demo Street, Your City</p>
+          </div>
+        </div>
+
+        <div>
+          <form id="contactForm" class="about-card contact-form" onsubmit="handleContact(event)">
+            <input class="input" id="cname" placeholder="Your name" required>
+            <input class="input" id="cemail" type="email" placeholder="Your email" required>
+            <textarea class="textarea" id="cmessage" rows="4" placeholder="Message" required></textarea>
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn-primary" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="yr"></span> UrbanWeave — Minimal men's fashion • Built with HTML, CSS & JavaScript
+    </footer>
+  </div>
+
+  <!-- CART PANEL (hidden by default) -->
+  <div id="cartPanel" class="cart-panel" style="display:none;">
+    <div class="cart-head">
+      <strong>Your Cart</strong>
+      <div>
+        <button class="small-btn" onclick="clearCart()">Clear</button>
+        <button class="small-btn" onclick="toggleCart()">Close</button>
+      </div>
+    </div>
+    <div id="cartBody" class="cart-body">
+      <!-- cart items inserted here -->
+    </div>
+    <div class="cart-actions">
+      <div style="flex:1">
+        <div style="color:var(--muted); font-size:13px">Subtotal</div>
+        <div id="subtotal" style="font-weight:700; font-size:16px">₹0</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; min-width:130px;">
+        <button class="btn-primary" onclick="checkout()">Checkout</button>
+        <button class="small-btn" onclick="toggleCart()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data: Men products (id, name, price, image, desc)
+    const PRODUCTS = [
+      { id: 1, name: "Classic Tee", price: 799, img: "https://images.unsplash.com/photo-1520975681917-3b2fdf7004f1?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=6cf7ee9f957f2d3f8f7b01a7b7d5a0c2", desc: "Premium cotton tee — relaxed fit." },
+      { id: 2, name: "Structured Jacket", price: 2499, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=5a4f8a7f8f3a9f3b4c8a9d9b7c4f8d1b", desc: "Minimal jacket, tailored silhouette." },
+      { id: 3, name: "Slim Chinos", price: 1399, img: "https://images.unsplash.com/photo-1535385795459-46b0d2e6f5f3?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=1b6f4c2c9f5c4b3e2f2d3b4c5a6d7e8f", desc: "Stretch fabric for comfort and style." },
+      { id: 4, name: "Everyday Hoodie", price: 1299, img: "https://images.unsplash.com/photo-1573497491208-6b1acb260507?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=2d3f4b5c6a7b8c9d0e1f2b3c4d5e6f7a", desc: "Soft fleece, easy layering." },
+      { id: 5, name: "Denim Jacket", price: 2199, img: "https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d", desc: "Classic jean jacket with modern cut." },
+      { id: 6, name: "Casual Shorts", price: 799, img: "https://images.unsplash.com/photo-1541099649103-7b3f7e1f2b2e?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcdef1234567890abcdef1234567890", desc: "Lightweight for warm days." }
+    ];
+
+    // --- Cart state
+    let cart = []; // {id, qty}
+
+    // Helpers
+    function formatINR(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+    // Populate product grid
+    const productGrid = document.getElementById('productGrid');
+    function renderProducts(){
+      productGrid.innerHTML = '';
+      PRODUCTS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="imgwrap"><img src="${p.img}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="info">
+            <h4>${escapeHtml(p.name)}</h4>
+            <p>${escapeHtml(p.desc)}</p>
+            <div class="price-row">
+              <div class="price">${formatINR(p.price)}</div>
+              <div>
+                <button class="add-btn" onclick="addToCart(${p.id})">Add</button>
+              </div>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text){
+      return String(text).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+    }
+
+    // Cart functions
+    function addToCart(id){
+      const item = cart.find(c => c.id === id);
+      if(item){ item.qty += 1; }
+      else cart.push({ id, qty: 1 });
+      updateCartUI();
+      showMiniToast("Added to cart");
+    }
+
+    function removeFromCart(id){
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function changeQty(id, delta){
+      const it = cart.find(c => c.id === id);
+      if(!it) return;
+      it.qty += delta;
+      if(it.qty <= 0) removeFromCart(id);
+      updateCartUI();
+    }
+
+    function getCartDetails(){
+      return cart.map(c => {
+        const prod = PRODUCTS.find(p => p.id === c.id);
+        return { ...prod, qty: c.qty, line: prod.price * c.qty };
+      });
+    }
+
+    function getSubtotal(){
+      return getCartDetails().reduce((s,i) => s + i.line, 0);
+    }
+
+    // Render cart panel
+    const cartPanel = document.getElementById('cartPanel');
+    const cartBody = document.getElementById('cartBody');
+    const subtotalEl = document.getElementById('subtotal');
+    const cartCountEl = document.getElementById('cartCount');
+
+    function updateCartUI(){
+      const details = getCartDetails();
+      cartBody.innerHTML = '';
+      if(details.length === 0){
+        cartBody.innerHTML = '<div style="color:var(--muted)">Your cart is empty.</div>';
+      } else {
+        details.forEach(d => {
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `
+            <div style="display:flex; gap:10px; align-items:center; flex:1">
+              <div style="width:56px; height:56px; border-radius:8px; overflow:hidden; background:#f2f2f3"><img src="${d.img}" alt="${escapeHtml(d.name)}" style="width:100%;height:100%;object-fit:cover"></div>
+              <div style="flex:1">
+                <div style="font-weight:600">${escapeHtml(d.name)}</div>
+                <div style="font-size:13px;color:var(--muted)">Qty: ${d.qty}</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px">
+              <div style="font-weight:700">${formatINR(d.line)}</div>
+              <div style="display:flex; gap:6px">
+                <button class="small-btn" onclick="changeQty(${d.id}, -1)">-</button>
+                <button class="small-btn" onclick="changeQty(${d.id}, 1)">+</button>
+                <button class="small-btn" onclick="removeFromCart(${d.id})">Remove</button>
+              </div>
+            </div>
+          `;
+          cartBody.appendChild(row);
+        });
+      }
+      subtotalEl.textContent = formatINR(getSubtotal());
+      const totalCount = cart.reduce((s,i) => s + i.qty, 0);
+      cartCountEl.textContent = totalCount;
+    }
+
+    function toggleCart(){
+      const shown = cartPanel.style.display !== 'none';
+      cartPanel.style.display = shown ? 'none' : 'block';
+      if(!shown) updateCartUI();
+    }
+
+    function clearCart(){
+      cart = [];
+      updateCartUI();
+      showMiniToast('Cart cleared');
+    }
+
+    function checkout(){
+      if(cart.length === 0){ alert('Your cart is empty. Add items to checkout.'); return; }
+      // Frontend-only demo: show order summary then clear
+      const total = getSubtotal();
+      const details = getCartDetails().map(d => `${d.name} x${d.qty}`).join('\n');
+      const ok = confirm(`Checkout — Demo\n\nItems:\n${details}\n\nTotal: ${formatINR(total)}\n\nPlace order?`);
+      if(ok){
+        // simulate order placed
+        alert('Thanks! Your order has been placed (demo).');
+        cart = [];
+        updateCartUI();
+        toggleCart();
+      }
+    }
+
+    // Utilities
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmessage').value.trim();
+      if(!name || !email || !msg) return alert('Please fill all fields');
+      alert('Thanks, ' + name + '! We received your message (demo).');
+      e.target.reset();
+    }
+
+    // Small toast
+    function showMiniToast(txt){
+      const t = document.createElement('div');
+      t.textContent = txt;
+      t.style.position = 'fixed';
+      t.style.left = '50%';
+      t.style.transform = 'translateX(-50%)';
+      t.style.bottom = '24px';
+      t.style.background = 'var(--accent)';
+      t.style.color = '#fff';
+      t.style.padding = '10px 14px';
+      t.style.borderRadius = '10px';
+      t.style.boxShadow = '0 8px 24px rgba(31,37,55,0.18)';
+      t.style.zIndex = 9999;
+      document.body.appendChild(t);
+      setTimeout(()=> t.style.opacity = '0.95', 10);
+      setTimeout(()=> t.remove(), 1600);
+    }
+
+    // initial render
+    renderProducts();
+    updateCartUI();
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // small habit: hide cart when clicking outside
+    document.addEventListener('click', (e) => {
+      const cartEl = document.getElementById('cartPanel');
+      const btn = document.getElementById('openCartBtn');
+      if(!cartEl || cartEl.style.display === 'none') return;
+      if(cartEl.contains(e.target) || btn.contains(e.target)) return;
+      // click outside
+      // don't auto-hide on small screens to avoid frustration
+      if(window.innerWidth > 640) cartEl.style.display = 'none';
+    });
+
+  </script>
+</body>
+</html>
